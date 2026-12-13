@@ -25,7 +25,7 @@ function source(meta, note) {
     return {
         name: "API-Football",
         url: "https://www.api-football.com",
-        license: "Datos de API-SPORTS consultados con la clave personal del usuario",
+        license: qsTr("Datos de API-SPORTS consultados con la clave personal del usuario"),
         note: note || "",
         fetchedAt: meta.fetchedAt,
         cached: meta.fromCache,
@@ -37,7 +37,7 @@ function get(path, ttl, cb) {
     net.getJson(BASE + path, {}, ttl, function (res) {
         // Offline: the last cached copy is fine (flagged as stale in the source).
         if (!res.data || (res.error && !res.meta.stale))
-            return cb(res.error || "Sin datos")
+            return cb(res.error || qsTr("Sin datos"))
         cb(null, res.data, res.meta)
     })
 }
@@ -48,9 +48,9 @@ function get(path, ttl, cb) {
 function status(key, cb) {
     // /status does not count towards the daily quota. Never accept a cached copy.
     net.getJson(BASE + "status", key ? { "x-apisports-key": key } : {}, 0, function (res) {
-        if (res.error || !res.data) return cb(res.error || "Sin respuesta")
+        if (res.error || !res.data) return cb(res.error || qsTr("Sin respuesta"))
         var r = res.data.response || {}
-        if (!r.subscription) return cb("Clave no válida")
+        if (!r.subscription) return cb(qsTr("Clave no válida"))
         cb(null, { plan: r.subscription.plan || "", active: !!r.subscription.active,
                    used: r.requests ? r.requests.current : 0,
                    limit: r.requests ? r.requests.limit_day : 0 })
@@ -88,7 +88,7 @@ function normStatus(s) {
 
 function roundLabel(round) {
     var m = /(\d+)\s*$/.exec(round || "")
-    return m ? "Jornada " + m[1] : (round || "")
+    return m ? qsTr("Jornada %1").arg(m[1]) : (round || "")
 }
 
 function match(x, groupName) {
@@ -117,7 +117,7 @@ function matchesByDate(leagues, cb) {
     var idx = leagueIndex(leagues)
     var offsets = [0, -1, 1]   // the free plan only allows yesterday..tomorrow
     var out = [], i = 0, lastMeta = null, firstErr = null
-    var note = "Plan gratuito de API-Football: solo partidos de ayer, hoy y mañana."
+    var note = qsTr("Plan gratuito de API-Football: solo partidos de ayer, hoy y mañana.")
 
     function next() {
         if (i >= offsets.length) {
@@ -182,12 +182,12 @@ function matches(leagues, plan, cb) {
 
 function standings(leagues, plan, cb) {
     if (isFreePlan(plan))
-        return cb("La clasificación de la temporada en curso no está incluida en el plan gratuito "
-                  + "de API-Football. Consulta los partidos en «Ver partidos».")
+        return cb(qsTr("La clasificación de la temporada en curso no está incluida en el plan gratuito "
+                       + "de API-Football. Consulta los partidos en «Ver partidos»."))
     var groups = [], i = 0, lastMeta = null, firstErr = null
     function next() {
         if (i >= leagues.length) {
-            if (!groups.length) return cb(firstErr || "Sin clasificación")
+            if (!groups.length) return cb(firstErr || qsTr("Sin clasificación"))
             return cb(null, groups, source(lastMeta || {}))
         }
         var l = leagues[i++]
@@ -224,10 +224,11 @@ function positionGroup(p) {
     }
 }
 
-var POSITION_ES = { Goalkeeper: "Portero", Defender: "Defensa", Midfielder: "Centrocampista", Attacker: "Delantero" }
+var POSITION_ES = { Goalkeeper: qsTr("Portero"), Defender: qsTr("Defensa"),
+                    Midfielder: qsTr("Centrocampista"), Attacker: qsTr("Delantero") }
 
 function squad(teamId, cb) {
-    if (!Safe.id(teamId)) return cb("Identificador no válido")
+    if (!Safe.id(teamId)) return cb(qsTr("Identificador no válido"))
     get("players/squads?team=" + teamId, 24 * 3600, function (err, d, meta) {
         if (err) return cb(err)
         var players = (((d.response || [])[0] || {}).players || []).map(function (p) {
@@ -240,7 +241,7 @@ function squad(teamId, cb) {
 }
 
 function coach(teamId, cb) {
-    if (!Safe.id(teamId)) return cb("Identificador no válido")
+    if (!Safe.id(teamId)) return cb(qsTr("Identificador no válido"))
     get("coachs?team=" + teamId, 24 * 3600, function (err, d, meta) {
         if (err) return cb(err)
         var current = null
@@ -251,16 +252,16 @@ function coach(teamId, cb) {
             })
         })
         if (!current) return cb(null, [], source(meta))
-        cb(null, [{ name: current.name, role: "Entrenador", nationality: current.nationality || "" }], source(meta))
+        cb(null, [{ name: current.name, role: qsTr("Entrenador"), nationality: current.nationality || "" }], source(meta))
     })
 }
 
 function teamDetail(teamId, cb) {
-    if (!Safe.id(teamId)) return cb("Identificador no válido")
+    if (!Safe.id(teamId)) return cb(qsTr("Identificador no válido"))
     get("teams?id=" + teamId, 7 * 24 * 3600, function (err, d, meta) {
         if (err) return cb(err)
         var x = (d.response || [])[0]
-        if (!x) return cb("Equipo no encontrado")
+        if (!x) return cb(qsTr("Equipo no encontrado"))
         var team = {
             id: Safe.id(x.team.id), provider: "af", name: x.team.name, shortName: x.team.name,
             crest: Safe.image(x.team.logo), founded: x.team.founded || "", colors: "",
@@ -301,10 +302,10 @@ function findTeam(name, cb) {
                      .sort(function (a, b) { return b.length - a.length })
                      .concat(words.filter(function (w) { return GENERIC.indexOf(w) >= 0 }))
                      .slice(0, 3)
-    if (!terms.length) return cb("Nombre de equipo demasiado corto")
+    if (!terms.length) return cb(qsTr("Nombre de equipo demasiado corto"))
 
     function attempt(i) {
-        if (i >= terms.length) return cb("Equipo no encontrado en API-Football")
+        if (i >= terms.length) return cb(qsTr("Equipo no encontrado en API-Football"))
         get("teams?search=" + encodeURIComponent(terms[i]), 30 * 24 * 3600, function (err, d) {
             if (err) return i === 0 ? cb(err) : attempt(i + 1)
             var best = null, bestScore = -1

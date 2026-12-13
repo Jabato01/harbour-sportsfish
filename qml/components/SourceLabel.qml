@@ -15,7 +15,7 @@ BackgroundItem {
 
     function when(iso) {
         if (!iso) return ""
-        return Qt.formatDateTime(new Date(iso), "d MMM, HH:mm")
+        return new Date(iso).toLocaleString(Qt.locale(AppLanguage.locale), "d MMM, HH:mm")
     }
 
     Label {

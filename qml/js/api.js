@@ -19,10 +19,10 @@
 var _ready = false
 var keys = null   // KeyStore (C++): can tell whether a key exists, never returns it
 
-function init(net, keyStore) {
+function init(net, keyStore, lang) {
     if (_ready) return true
     keys = keyStore
-    FD.init(net); AF.init(net); TSDB.init(net); WD.init(net)
+    FD.init(net); AF.init(net); TSDB.init(net); WD.init(net, lang)
     migrateKeys()
     _ready = true
     return true
@@ -66,25 +66,25 @@ function validKeyText(key) {
 
 function checkFdKey(key, cb) {
     key = String(key || "").trim()
-    if (!validKeyText(key)) return cb("Formato de clave no válido")
+    if (!validKeyText(key)) return cb(qsTr("Formato de clave no válido"))
     FD.check(key, function (err) {
         if (err) return cb(err)
-        if (!keys.set("fdToken", key)) return cb("No se pudo guardar la clave")
-        cb(null, keys.persistent ? "Clave válida y guardada cifrada"
-                                 : "Clave válida (solo para esta sesión: el almacén cifrado no está disponible)")
+        if (!keys.set("fdToken", key)) return cb(qsTr("No se pudo guardar la clave"))
+        cb(null, keys.persistent ? qsTr("Clave válida y guardada cifrada")
+                                 : qsTr("Clave válida (solo para esta sesión: el almacén cifrado no está disponible)"))
     })
 }
 
 function checkAfKey(key, cb) {
     key = String(key || "").trim()
-    if (!validKeyText(key)) return cb("Formato de clave no válido")
+    if (!validKeyText(key)) return cb(qsTr("Formato de clave no válido"))
     AF.status(key, function (err, st) {
         if (err) return cb(err)
-        if (!keys.set("afKey", key)) return cb("No se pudo guardar la clave")
+        if (!keys.set("afKey", key)) return cb(qsTr("No se pudo guardar la clave"))
         Storage.setSetting("afPlan", st.plan)
-        cb(null, "Plan " + st.plan + " · " + st.used + "/" + st.limit + " consultas hoy"
-                 + (AF.isFreePlan(st.plan) ? " · sin clasificaciones de la temporada en curso" : "")
-                 + (keys.persistent ? "" : " · solo para esta sesión"), st)
+        cb(null, qsTr("Plan %1 · %2/%3 consultas hoy").arg(st.plan).arg(st.used).arg(st.limit)
+                 + (AF.isFreePlan(st.plan) ? " · " + qsTr("sin clasificaciones de la temporada en curso") : "")
+                 + (keys.persistent ? "" : " · " + qsTr("solo para esta sesión")), st)
     })
 }
 
@@ -108,9 +108,9 @@ var NAMES = { fd: "football-data.org", af: "API-Football", tsdb: "TheSportsDB" }
 
 function providerName(comp) {
     var p = matchesProvider(comp)
-    if (!p) return "Necesita clave de API-Football"
+    if (!p) return qsTr("Necesita clave de API-Football")
     var s = standingsProvider(comp)
-    return s && s !== p ? NAMES[p] + " + " + NAMES[s] : NAMES[p] + (s ? "" : " · solo partidos")
+    return s && s !== p ? NAMES[p] + " + " + NAMES[s] : NAMES[p] + (s ? "" : " · " + qsTr("solo partidos"))
 }
 
 function defaultMode(comp) {
@@ -127,7 +127,7 @@ function standings(comp, cb) {
     }
     if (comp.af && hasAf())
         return AF.standings(comp.af, afPlan(), cb)   // explains the free-plan limit
-    cb("Para esta competición hace falta una clave de API-Football (Ajustes).")
+    cb(qsTr("Para esta competición hace falta una clave de API-Football (Ajustes)."))
 }
 
 /* cb(err, list, source, more): `more` = partial result, another call follows. */
@@ -137,7 +137,7 @@ function matches(comp, cb) {
     case "af": return AF.matches(comp.af, afPlan(), cb)
     case "tsdb": return TSDB.matches(comp, cb)
     }
-    cb("Para esta competición hace falta una clave de API-Football (Ajustes).")
+    cb(qsTr("Para esta competición hace falta una clave de API-Football (Ajustes)."))
 }
 
 function team(ref, cb) {
@@ -180,8 +180,8 @@ function formatAmount(amount, unit) {
     var u = lu === "euro" ? "€" : lu === "pound sterling" || lu === "libra esterlina" ? "£"
           : lu === "us dollar" || lu === "dólar estadounidense" ? "$" : (unit || "")
     var abs = Math.abs(n)
-    var s = abs >= 1e9 ? (n / 1e9).toFixed(2) + " mil M"
-          : abs >= 1e6 ? (n / 1e6).toFixed(1) + " M"
+    var s = abs >= 1e9 ? (n / 1e9).toFixed(2) + " " + qsTr("mil M", "thousand million = billion")
+          : abs >= 1e6 ? (n / 1e6).toFixed(1) + " " + qsTr("M", "million")
           : String(Math.round(n))
     return u ? s + " " + u : s
 }
@@ -194,4 +194,5 @@ function age(dateOfBirth) {
     return isNaN(a) ? "" : a
 }
 
-var POSITION_GROUPS = ["Porteros", "Defensas", "Centrocampistas", "Delanteros", "Otros"]
+var POSITION_GROUPS = [qsTr("Porteros"), qsTr("Defensas"), qsTr("Centrocampistas"),
+                       qsTr("Delanteros"), qsTr("Otros")]

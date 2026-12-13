@@ -13,13 +13,15 @@ var API = "https://www.wikidata.org/w/api.php"
 var SPARQL = "https://query.wikidata.org/sparql"
 var net = null
 
-function init(n) { net = n }
+// Language of the labels (stadium, city, chair, units): the app's, then Spanish and English.
+var labelLangs = "es,en"
+function init(n, lang) { net = n; if (lang === "en") labelLangs = "en,es" }
 
 function source(meta, qid) {
     return {
         name: "Wikidata",
         url: qid ? "https://www.wikidata.org/wiki/" + qid : "https://www.wikidata.org",
-        license: "Datos abiertos CC0 · referencias originales en la ficha de Wikidata",
+        license: qsTr("Datos abiertos CC0 · referencias originales en la ficha de Wikidata"),
         fetchedAt: meta.fetchedAt,
         cached: meta.fromCache,
         stale: meta.stale
@@ -29,7 +31,7 @@ function source(meta, qid) {
 function sparql(query, ttl, cb) {
     var url = SPARQL + "?format=json&query=" + encodeURIComponent(query)
     net.getJson(url, { "Accept": "application/sparql-results+json" }, ttl, function (res) {
-        if (!res.data) return cb(res.error || "Sin datos")
+        if (!res.data) return cb(res.error || qsTr("Sin datos"))
         cb(null, (res.data.results && res.data.results.bindings) || [], res.meta)
     })
 }
@@ -48,10 +50,10 @@ function findClub(name, cb) {
     var url = API + "?action=wbsearchentities&format=json&language=es&uselang=es&type=item&limit=10&search="
               + encodeURIComponent(searchTerm(name))
     net.getJson(url, {}, 30 * 24 * 3600, function (res) {
-        if (!res.data) return cb(res.error || "Sin datos")
+        if (!res.data) return cb(res.error || qsTr("Sin datos"))
         var ids = (res.data.search || []).map(function (s) { return Safe.qid(s.id) })
                                          .filter(function (s) { return !!s })
-        if (!ids.length) return cb("Club no encontrado en Wikidata")
+        if (!ids.length) return cb(qsTr("Club no encontrado en Wikidata"))
         var q = "SELECT ?club WHERE { VALUES ?club { " + ids.map(function (i) { return "wd:" + i }).join(" ")
                 + " } ?club wdt:P31/wdt:P279* wd:Q476028 . }"
         sparql(q, 30 * 24 * 3600, function (err, rows) {
@@ -60,26 +62,26 @@ function findClub(name, cb) {
             // Keep the search ranking order.
             for (var i = 0; i < ids.length; i++)
                 if (clubs.indexOf(ids[i]) >= 0) return cb(null, ids[i])
-            cb("Club no encontrado en Wikidata")
+            cb(qsTr("Club no encontrado en Wikidata"))
         })
     })
 }
 
 var ECONOMIC_PROPS = {
-    P2139: "Ingresos",
-    P3362: "Resultado operativo",
-    P2295: "Beneficio neto",
-    P2403: "Activo total",
-    P2137: "Patrimonio neto",
-    P1128: "Empleados",
-    P2124: "Socios",
-    P6697: "Puesto en la Football Money League (Deloitte)"
+    P2139: qsTr("Ingresos"),
+    P3362: qsTr("Resultado operativo"),
+    P2295: qsTr("Beneficio neto"),
+    P2403: qsTr("Activo total"),
+    P2137: qsTr("Patrimonio neto"),
+    P1128: qsTr("Empleados"),
+    P2124: qsTr("Socios"),
+    P6697: qsTr("Puesto en la Football Money League (Deloitte)")
 }
 
 function clubInfo(name, cb) {
     findClub(name, function (err, qid) {
         if (err) return cb(err)
-        if (!Safe.qid(qid)) return cb("Identificador no válido")
+        if (!Safe.qid(qid)) return cb(qsTr("Identificador no válido"))
         var q = [
             "SELECT ?inception ?venue ?venueLabel ?capacity ?opened ?coord ?cityLabel ?chairLabel ?ownerLabel ?article WHERE {",
             "  BIND(wd:" + qid + " AS ?club)",
@@ -90,7 +92,7 @@ function clubInfo(name, cb) {
             "  OPTIONAL { ?club wdt:P488 ?chair }",
             "  OPTIONAL { ?club wdt:P127 ?owner }",
             "  OPTIONAL { ?article schema:about ?club ; schema:isPartOf <https://es.wikipedia.org/> }",
-            "  SERVICE wikibase:label { bd:serviceParam wikibase:language \"es,en\". }",
+            "  SERVICE wikibase:label { bd:serviceParam wikibase:language \"" + labelLangs + "\". }",
             "}"
         ].join("\n")
         sparql(q, 7 * 24 * 3600, function (err2, rows, meta) {
@@ -130,7 +132,7 @@ function economics(qid, cb) {
         "  ?node wikibase:quantityAmount ?amount .",
         "  OPTIONAL { ?node wikibase:quantityUnit ?unit }",
         "  OPTIONAL { ?st pq:P585 ?date }",
-        "  SERVICE wikibase:label { bd:serviceParam wikibase:language \"es,en\". }",
+        "  SERVICE wikibase:label { bd:serviceParam wikibase:language \"" + labelLangs + "\". }",
         "} ORDER BY ?prop DESC(?date)"
     ].join("\n")
     sparql(q, 7 * 24 * 3600, function (err, rows) {

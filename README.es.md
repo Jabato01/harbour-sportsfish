@@ -51,6 +51,8 @@ App no oficial de resultados de fútbol para [Sailfish OS](https://sailfishos.or
   al origen.
 - **Asistente de primera configuración:** explica cómo conseguir las claves gratuitas y qué da cada
   plan gratuito.
+- **Interfaz en castellano e inglés:** en castellano si el teléfono está en castellano, catalán,
+  gallego o euskera, y en inglés en los demás casos. También se puede elegir en *Ajustes → Idioma*.
 
 ## Instalación
 
@@ -140,6 +142,7 @@ qml/js/providers/       football-data.org, API-Football, TheSportsDB, Wikidata �
 qml/js/safe.js          validación de enlaces, imágenes e identificadores que llegan de los proveedores
 qml/js/competitions.js  catálogo de competiciones e identificadores de cada proveedor
 qml/pages/              interfaz Silica
+translations/           interfaz en inglés (los textos originales están en castellano); lupdate la actualiza al compilar
 tools/                  script de desarrollo para comprobar qué da una clave de API-Football
 ```
 

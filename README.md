@@ -44,6 +44,8 @@ and it always shows where every piece of data comes from.
 - **Source on every block of data:** provider, time of the query, licence or terms, and a link to
   the origin.
 - **First-run assistant** explaining how to get the free keys and what each free plan gives.
+- **English and Spanish interface:** Spanish when the phone is in Spanish, Catalan, Galician or
+  Basque, English otherwise. You can also choose it in *Settings â†’ Language*.
 
 ## Installation
 
@@ -128,6 +130,7 @@ qml/js/providers/       football-data.org, API-Football, TheSportsDB, Wikidata â
 qml/js/safe.js          validation of links, images and ids coming from the providers
 qml/js/competitions.js  competition catalogue and provider ids
 qml/pages/              Silica UI
+translations/           English interface (source texts are Spanish); lupdate refreshes it on every build
 tools/                  developer script to check what an API-Football key gives
 ```
 

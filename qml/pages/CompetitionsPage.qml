@@ -32,7 +32,7 @@ Page {
 
     Component.onCompleted: {
         Storage.init()
-        Api.init(Net, ApiKeys)
+        Api.init(Net, ApiKeys, AppLanguage.active)
         reload()
         if (!Api.setupDone())
             welcomeTimer.start()

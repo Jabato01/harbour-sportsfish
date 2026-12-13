@@ -19,7 +19,7 @@ function source(meta) {
     return {
         name: "football-data.org",
         url: "https://www.football-data.org",
-        license: "Datos de football-data.org, uso personal no comercial",
+        license: qsTr("Datos de football-data.org, uso personal no comercial"),
         fetchedAt: meta.fetchedAt,
         cached: meta.fromCache,
         stale: meta.stale
@@ -29,16 +29,16 @@ function source(meta) {
 function get(path, ttl, cb) {
     net.getJson(BASE + path, {}, ttl, function (res) {
         if (!res.data)
-            return cb(res.error || "Sin datos")
+            return cb(res.error || qsTr("Sin datos"))
         cb(null, res.data, source(res.meta))
     })
 }
 
 /* Validate a token the user has just typed (sent only to football-data.org, never cached). */
 function check(token, cb) {
-    if (!token) return cb("Falta el token")
+    if (!token) return cb(qsTr("Falta el token"))
     net.getJson(BASE + "competitions/PD", { "X-Auth-Token": token }, 0, function (res) {
-        if (res.error || !res.data) return cb(res.error || "Sin respuesta")
+        if (res.error || !res.data) return cb(res.error || qsTr("Sin respuesta"))
         cb(null, { name: res.data.name || "" })
     })
 }
@@ -60,7 +60,7 @@ function standings(code, cb) {
         ;(d.standings || []).forEach(function (st) {
             if (st.type !== "TOTAL") return
             groups.push({
-                name: st.group ? String(st.group).replace("GROUP_", "Grupo ") : "",
+                name: st.group ? String(st.group).replace("GROUP_", qsTr("Grupo") + " ") : "",
                 rows: (st.table || []).map(function (r) {
                     return { position: r.position, team: team(r.team), played: r.playedGames,
                              won: r.won, draw: r.draw, lost: r.lost, gf: r.goalsFor,
@@ -92,7 +92,7 @@ function matches(code, cb) {
         var list = (d.matches || []).map(function (m) {
             var ft = (m.score && m.score.fullTime) || {}
             return { id: String(m.id), date: m.utcDate, status: normStatus(m.status),
-                     round: m.matchday ? "Jornada " + m.matchday : (m.stage || ""),
+                     round: m.matchday ? qsTr("Jornada %1").arg(m.matchday) : (m.stage || ""),
                      home: team(m.homeTeam), away: team(m.awayTeam),
                      homeScore: ft.home, awayScore: ft.away }
         })
@@ -111,12 +111,12 @@ function positionGroup(p) {
 }
 
 function teamDetail(id, cb) {
-    if (!Safe.id(id)) return cb("Identificador no válido")
+    if (!Safe.id(id)) return cb(qsTr("Identificador no válido"))
     get("teams/" + id, 6 * 3600, function (err, d, src) {
         if (err) return cb(err)
         var staff = []
         if (d.coach && d.coach.name)
-            staff.push({ name: d.coach.name, role: "Entrenador", nationality: d.coach.nationality || "",
+            staff.push({ name: d.coach.name, role: qsTr("Entrenador"), nationality: d.coach.nationality || "",
                          until: d.coach.contract ? d.coach.contract.until : "" })
         ;(d.staff || []).forEach(function (s) {
             staff.push({ name: s.name, role: s.role || "Staff", nationality: s.nationality || "" })

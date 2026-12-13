@@ -22,7 +22,7 @@ function source(meta, page) {
     return {
         name: "TheSportsDB",
         url: page || "https://www.thesportsdb.com",
-        license: "Base de datos colaborativa TheSportsDB (clave pública gratuita)",
+        license: qsTr("Base de datos colaborativa TheSportsDB (clave pública gratuita)"),
         fetchedAt: meta.fetchedAt,
         cached: meta.fromCache,
         stale: meta.stale
@@ -32,7 +32,7 @@ function source(meta, page) {
 function get(path, ttl, cb) {
     net.getJson(BASE + path, {}, ttl, function (res) {
         if (!res.data)
-            return cb(res.error || "Sin datos")
+            return cb(res.error || qsTr("Sin datos"))
         cb(null, res.data, res.meta)
     })
 }
@@ -47,7 +47,7 @@ function resolveLeagues(comp, cb) {
     if (comp.tsdbLeagues) return cb(null, comp.tsdbLeagues)
     if (comp.tsdb) return cb(null, [{ id: comp.tsdb, name: "" }])
     if (leagueCache[comp.key]) return cb(null, leagueCache[comp.key])
-    if (!comp.tsdbSearch) return cb("Competición no disponible en TheSportsDB")
+    if (!comp.tsdbSearch) return cb(qsTr("Competición no disponible en TheSportsDB"))
 
     var s = comp.tsdbSearch
     get("search_all_leagues.php?c=" + encodeURIComponent(s.c) + "&s=Soccer", 7 * 24 * 3600,
@@ -65,7 +65,7 @@ function resolveLeagues(comp, cb) {
                     }
                 }
             })
-            if (!found.length) return cb("No se encontró la competición en TheSportsDB")
+            if (!found.length) return cb(qsTr("No se encontró la competición en TheSportsDB"))
             found.sort(function (x, y) { return x.name < y.name ? -1 : 1 })
             if (found.length === 1) found[0].name = ""
             leagueCache[comp.key] = found
@@ -122,7 +122,7 @@ function standings(comp, cb) {
         if (err) return cb(err)
         eachLeague(leagues, function (league, done) { tableFor(league.id, done) },
                    function (err2, results, meta) {
-            if (!results.length) return cb(err2 || "Sin clasificación")
+            if (!results.length) return cb(err2 || qsTr("Sin clasificación"))
             var groups = []
             results.forEach(function (res) {
                 var rows = res.value.map(function (r) {
@@ -151,11 +151,11 @@ function standings(comp, cb) {
                     seasons.push(r.value[0].strSeason)
             })
             if (seasons.length && seasons.indexOf(currentSeason()) < 0)
-                src.note = "Atención: datos de la temporada " + seasons.join(", ")
-                           + "; la fuente no tiene la temporada actual."
+                src.note = qsTr("Atención: datos de la temporada %1; la fuente no tiene la temporada actual.")
+                           .arg(seasons.join(", "))
             else if (results.some(function (r) { return r.value.length === FREE_TABLE_LIMIT }))
-                src.note = "La clave gratuita de TheSportsDB solo devuelve los "
-                           + FREE_TABLE_LIMIT + " primeros de la clasificación."
+                src.note = qsTr("La clave gratuita de TheSportsDB solo devuelve los %1 primeros de la clasificación.")
+                           .arg(FREE_TABLE_LIMIT)
             cb(null, groups, src)
         })
     })
@@ -202,11 +202,11 @@ function matches(comp, cb) {
                 })
             })
         }, function (err2, results, meta) {
-            if (!results.length) return cb(err2 || "Sin partidos")
+            if (!results.length) return cb(err2 || qsTr("Sin partidos"))
             var out = []
             results.forEach(function (res) {
                 res.value.forEach(function (e) {
-                    var round = e.intRound ? "Jornada " + e.intRound : ""
+                    var round = e.intRound ? qsTr("Jornada %1").arg(e.intRound) : ""
                     if (res.league.name) round = res.league.name + (round ? " · " + round : "")
                     out.push({ id: String(e.idEvent), date: eventDate(e), status: normStatus(e), round: round,
                                home: teamRef(e.idHomeTeam, e.strHomeTeam, e.strHomeTeamBadge),
@@ -236,12 +236,12 @@ function isStaff(p) {
 }
 
 function teamDetail(id, cb) {
-    if (!Safe.id(id)) return cb("Identificador no válido")
+    if (!Safe.id(id)) return cb(qsTr("Identificador no válido"))
     var page = "https://www.thesportsdb.com/team/" + id
     get("lookupteam.php?id=" + id, 6 * 3600, function (err, d, meta) {
         if (err) return cb(err)
         var t = (d.teams || [])[0]
-        if (!t) return cb("Equipo no encontrado")
+        if (!t) return cb(qsTr("Equipo no encontrado"))
         var team = {
             id: String(t.idTeam), provider: "tsdb", name: t.strTeam, shortName: t.strTeamShort || t.strTeam,
             crest: Safe.image(t.strBadge || t.strTeamBadge), founded: t.intFormedYear || "",
@@ -263,8 +263,8 @@ function teamDetail(id, cb) {
             })
             var src = source(meta, page)
             if (team.squad.length + team.staff.length === FREE_PLAYERS_LIMIT)
-                src.note = "La clave gratuita de TheSportsDB solo devuelve "
-                           + FREE_PLAYERS_LIMIT + " miembros de la plantilla."
+                src.note = qsTr("La clave gratuita de TheSportsDB solo devuelve %1 miembros de la plantilla.")
+                           .arg(FREE_PLAYERS_LIMIT)
             cb(null, team, src)
         })
     })

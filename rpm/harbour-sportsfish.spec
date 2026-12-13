@@ -1,6 +1,6 @@
 Name:       harbour-sportsfish
 Summary:    Football results without tracking (unofficial)
-Version:    0.2.0
+Version:    0.3.0
 Release:    1
 License:    MIT
 URL:        https://github.com/Jabato01/harbour-sportsfish
@@ -17,6 +17,7 @@ BuildRequires:  pkgconfig(Qt5Quick)
 BuildRequires:  pkgconfig(Qt5Network)
 BuildRequires:  pkgconfig(sailfishsecrets)
 BuildRequires:  desktop-file-utils
+BuildRequires:  qt5-qttools-linguist
 
 %description
 Unofficial football results for Sailfish OS: Spanish leagues (LaLiga,

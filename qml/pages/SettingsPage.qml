@@ -68,6 +68,22 @@ Page {
                 checkFunction: Api.checkAfKey
             }
 
+            SectionHeader { text: qsTr("Idioma") }
+            ComboBox {
+                id: languageBox
+                width: parent.width
+                label: qsTr("Idioma de la app")
+                description: qsTr("Se aplica la próxima vez que abras la app.")
+                property var values: ["auto", "es", "en"]
+                currentIndex: Math.max(0, values.indexOf(AppLanguage.preference))
+                menu: ContextMenu {
+                    MenuItem { text: qsTr("Automático (el del teléfono)") }
+                    MenuItem { text: "Español" }
+                    MenuItem { text: "English" }
+                }
+                onCurrentIndexChanged: AppLanguage.setPreference(values[currentIndex])
+            }
+
             SectionHeader { text: qsTr("Datos guardados") }
             Label {
                 x: Theme.horizontalPageMargin

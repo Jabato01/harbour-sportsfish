@@ -58,7 +58,7 @@ Page {
                 list.forEach(function (m) {
                     var d = new Date(m.date)
                     var played = m.status === "finished" || m.status === "live"
-                    rows.append({ kind: "match", grp: Qt.formatDate(d, "dddd d MMMM"),
+                    rows.append({ kind: "match", grp: d.toLocaleDateString(Qt.locale(AppLanguage.locale), "dddd d MMMM"),
                                   position: 0, teamName: "", crest: "", played: "", gd: "", points: "",
                                   teamJson: "",
                                   homeName: m.home.name, awayName: m.away.name,

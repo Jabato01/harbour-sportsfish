@@ -134,7 +134,7 @@ void NetClient::getJson(const QString &url, const QVariantMap &headers,
             || !hostAllowed(job.url.host()) || !job.url.userInfo().isEmpty()
             || (job.url.port() != -1 && job.url.port() != 443)) {
         qWarning("NetClient: blocked request to a non-allowed URL");
-        fail(job, QStringLiteral("Dirección no permitida"));
+        fail(job, tr("Dirección no permitida"));
         return;
     }
 
@@ -241,7 +241,7 @@ void NetClient::start(const Job &job)
         QString error;
         if (reply->error() != QNetworkReply::NoError || status >= 300 || body.isEmpty()) {
             error = reply->error() != QNetworkReply::NoError ? reply->errorString()
-                                                             : QStringLiteral("Respuesta inesperada");
+                                                             : tr("Respuesta inesperada");
             // Many APIs return {"message": "..."} on errors.
             const QJsonDocument doc = QJsonDocument::fromJson(body);
             if (doc.isObject() && doc.object().value(QStringLiteral("message")).isString())
@@ -252,7 +252,7 @@ void NetClient::start(const Job &job)
             QJsonParseError perr;
             const QJsonDocument doc = QJsonDocument::fromJson(body, &perr);
             if (perr.error != QJsonParseError::NoError) {
-                error = QStringLiteral("Respuesta no válida (%1)").arg(perr.errorString());
+                error = tr("Respuesta no válida (%1)").arg(perr.errorString());
             } else {
                 // API-Football reports errors with HTTP 200 and a non-empty
                 // "errors" member. Deliver them, but never cache them.
