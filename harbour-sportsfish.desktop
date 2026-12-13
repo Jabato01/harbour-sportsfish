@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+X-Nemo-Application-Type=silica-qt5
+Icon=harbour-sportsfish
+Exec=harbour-sportsfish
+Name=SportsFish
+
+[X-Sailjail]
+Permissions=Internet;Secrets
+OrganizationName=harbour-sportsfish
+ApplicationName=harbour-sportsfish

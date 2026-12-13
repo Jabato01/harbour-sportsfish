@@ -1,0 +1,11 @@
+RPMS/
+*.o
+moc_*
+Makefile
+*.pro.user
+.qmake.stash
+harbour-sportsfish
+!harbour-sportsfish.*
+.apifootball-key
+*.rpm
+.DS_Store
