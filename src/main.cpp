@@ -29,5 +29,16 @@ int main(int argc, char *argv[])
     view->setSource(SailfishApp::pathToMainQml());
     view->show();
 
+    // Change of language without restarting: Qt 5.6 has no live retranslation,
+    // so the interface is rebuilt. Clearing the component cache also drops the
+    // JS modules, whose texts (positions, countries...) are evaluated on import.
+    QObject::connect(&language, &Language::reloadRequested, [&]() {
+        net.cancelAll();
+        view->setSource(QUrl());
+        view->engine()->clearComponentCache();
+        language.install();
+        view->setSource(SailfishApp::pathToMainQml());
+    });
+
     return app->exec();
 }

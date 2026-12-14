@@ -51,6 +51,10 @@ public:
     Q_INVOKABLE void clearCache();
     Q_INVOKABLE double cacheSizeBytes() const;
 
+    /* Drops queued requests and ignores the answers of those in flight:
+       used before the interface is reloaded, when their callbacks are gone. */
+    void cancelAll();
+
 private:
     struct Job {
         QUrl url;
@@ -58,6 +62,7 @@ private:
         bool candidateKey;   // carries a key typed by the user: never cache
         int ttl;
         QJSValue callback;
+        int generation;
     };
 
     QString cachePath(const QUrl &url) const;
@@ -76,6 +81,7 @@ private:
     QHash<QString, QQueue<Job>> m_queues;
     QHash<QString, qint64> m_lastStart;
     QSet<QString> m_timerPending;
+    int m_generation = 0;
 };
 
 #endif // NETCLIENT_H

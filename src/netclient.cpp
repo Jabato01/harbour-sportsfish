@@ -129,6 +129,7 @@ void NetClient::getJson(const QString &url, const QVariantMap &headers,
     job.ttl = ttlSeconds;
     job.callback = callback;
     job.candidateKey = false;
+    job.generation = m_generation;
 
     if (!job.url.isValid() || job.url.scheme() != QLatin1String("https")
             || !hostAllowed(job.url.host()) || !job.url.userInfo().isEmpty()
@@ -308,7 +309,7 @@ QString NetClient::embeddedErrors(const QJsonDocument &doc)
 void NetClient::deliver(Job job, const QString &error, const QByteArray &body,
                         const QDateTime &fetchedAt, bool fromCache, bool stale, int status)
 {
-    if (!job.callback.isCallable())
+    if (!job.callback.isCallable() || job.generation != m_generation)
         return;
 
     QJSValue res = m_engine->newObject();
@@ -335,6 +336,12 @@ void NetClient::deliver(Job job, const QString &error, const QByteArray &body,
     const QJSValue result = job.callback.call(QJSValueList() << res);
     if (result.isError())
         qWarning() << "NetClient callback error:" << result.toString();
+}
+
+void NetClient::cancelAll()
+{
+    ++m_generation;
+    m_queues.clear();
 }
 
 void NetClient::clearCache()

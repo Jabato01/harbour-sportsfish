@@ -52,7 +52,10 @@ App no oficial de resultados de fútbol para [Sailfish OS](https://sailfishos.or
 - **Asistente de primera configuración:** explica cómo conseguir las claves gratuitas y qué da cada
   plan gratuito.
 - **Interfaz en castellano e inglés:** en castellano si el teléfono está en castellano, catalán,
-  gallego o euskera, y en inglés en los demás casos. También se puede elegir en *Ajustes → Idioma*.
+  gallego o euskera, y en inglés en los demás casos. También se puede elegir en *Ajustes → Idioma* y
+  aplicarlo sin reiniciar la app.
+
+Novedades de cada versión: [CHANGELOG.es.md](CHANGELOG.es.md).
 
 ## Instalación
 

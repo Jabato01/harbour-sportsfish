@@ -92,27 +92,27 @@
         <translation>Team</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CompetitionsPage.qml" line="61"/>
+        <location filename="../qml/pages/CompetitionsPage.qml" line="68"/>
         <source>Resultados sin rastreo</source>
         <translation>Results without tracking</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CompetitionsPage.qml" line="66"/>
+        <location filename="../qml/pages/CompetitionsPage.qml" line="73"/>
         <source>Fuentes y privacidad</source>
         <translation>Sources and privacy</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CompetitionsPage.qml" line="70"/>
+        <location filename="../qml/pages/CompetitionsPage.qml" line="77"/>
         <source>Ajustes</source>
         <translation>Settings</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CompetitionsPage.qml" line="104"/>
+        <location filename="../qml/pages/CompetitionsPage.qml" line="111"/>
         <source>Quitar de favoritos</source>
         <translation>Remove from favourites</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CompetitionsPage.qml" line="104"/>
+        <location filename="../qml/pages/CompetitionsPage.qml" line="111"/>
         <source>Añadir a favoritos</source>
         <translation>Add to favourites</translation>
     </message>
@@ -163,17 +163,17 @@
 <context>
     <name>NetClient</name>
     <message>
-        <location filename="../src/netclient.cpp" line="137"/>
+        <location filename="../src/netclient.cpp" line="138"/>
         <source>Dirección no permitida</source>
         <translation>Address not allowed</translation>
     </message>
     <message>
-        <location filename="../src/netclient.cpp" line="244"/>
+        <location filename="../src/netclient.cpp" line="245"/>
         <source>Respuesta inesperada</source>
         <translation>Unexpected response</translation>
     </message>
     <message>
-        <location filename="../src/netclient.cpp" line="255"/>
+        <location filename="../src/netclient.cpp" line="256"/>
         <source>Respuesta no válida (%1)</source>
         <translation>Invalid response (%1)</translation>
     </message>
@@ -236,27 +236,22 @@
         <translation>App language</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="76"/>
-        <source>Se aplica la próxima vez que abras la app.</source>
-        <translation>Applies the next time you open the app.</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="80"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="79"/>
         <source>Automático (el del teléfono)</source>
         <translation>Automatic (the phone&apos;s)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="87"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="95"/>
         <source>Datos guardados</source>
         <translation>Stored data</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="94"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="102"/>
         <source>Las respuestas se guardan en caché para ahorrar datos y consultas, y para poder consultarlas sin conexión. Tamaño actual: %1 MB</source>
         <translation>Responses are cached to save data and requests, and so they can be viewed offline. Current size: %1 MB</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="100"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="108"/>
         <source>Vaciar caché</source>
         <translation>Clear cache</translation>
     </message>

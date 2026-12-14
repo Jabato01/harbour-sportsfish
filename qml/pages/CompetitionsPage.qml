@@ -36,6 +36,8 @@ Page {
         reload()
         if (!Api.setupDone())
             welcomeTimer.start()
+        else if (AppLanguage.takeReturnToSettings())
+            settingsTimer.start()   // the interface was rebuilt by "Aplicar idioma"
     }
 
     // Pushing during the initial page construction is not allowed: defer it.
@@ -43,6 +45,11 @@ Page {
         id: welcomeTimer
         interval: 0
         onTriggered: pageStack.push(Qt.resolvedUrl("WelcomePage.qml"), {}, PageStackAction.Immediate)
+    }
+    Timer {
+        id: settingsTimer
+        interval: 0
+        onTriggered: pageStack.push(Qt.resolvedUrl("SettingsPage.qml"), {}, PageStackAction.Immediate)
     }
     onStatusChanged: if (status === PageStatus.Activating) reload()
 

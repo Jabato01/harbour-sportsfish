@@ -17,17 +17,37 @@ Language::Language(QObject *parent) : QObject(parent)
     if (m_preference != QLatin1String("es") && m_preference != QLatin1String("en"))
         m_preference = QStringLiteral("auto");
 
-    if (m_preference != QLatin1String("auto")) {
-        m_active = m_preference;
-    } else {
-        switch (QLocale::system().language()) {
-        case QLocale::Spanish: case QLocale::Catalan: case QLocale::Galician: case QLocale::Basque:
-            m_active = QStringLiteral("es");
-            break;
-        default:
-            m_active = QStringLiteral("en");
-        }
+    m_active = resolve(m_preference);
+}
+
+QString Language::resolve(const QString &preference) const
+{
+    if (preference == QLatin1String("es") || preference == QLatin1String("en"))
+        return preference;
+    switch (QLocale::system().language()) {
+    case QLocale::Spanish: case QLocale::Catalan: case QLocale::Galician: case QLocale::Basque:
+        return QStringLiteral("es");
+    default:
+        return QStringLiteral("en");
     }
+}
+
+void Language::apply()
+{
+    const QString next = resolve(m_preference);
+    if (next == m_active)
+        return;
+    m_active = next;
+    m_returnToSettings = true;
+    // Queued: the QML that called us is about to be destroyed.
+    QMetaObject::invokeMethod(this, "reloadRequested", Qt::QueuedConnection);
+}
+
+bool Language::takeReturnToSettings()
+{
+    const bool r = m_returnToSettings;
+    m_returnToSettings = false;
+    return r;
 }
 
 QString Language::settingsFile()
@@ -58,12 +78,20 @@ void Language::setPreference(const QString &value)
 void Language::install()
 {
     QLocale::setDefault(QLocale(locale()));
+    if (m_translator) {
+        QCoreApplication::removeTranslator(m_translator);
+        delete m_translator;
+        m_translator = nullptr;
+    }
+    emit activeChanged();
     if (m_active == QLatin1String("es"))
         return;   // source texts are Spanish
-    QTranslator *t = new QTranslator(QCoreApplication::instance());
+    QTranslator *t = new QTranslator(this);
     if (t->load(QStringLiteral("sportsfish-") + m_active,
-                SailfishApp::pathTo(QStringLiteral("translations")).toLocalFile()))
+                SailfishApp::pathTo(QStringLiteral("translations")).toLocalFile())) {
         QCoreApplication::installTranslator(t);
-    else
+        m_translator = t;
+    } else {
         delete t;
+    }
 }

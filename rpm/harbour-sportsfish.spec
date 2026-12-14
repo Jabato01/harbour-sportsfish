@@ -1,6 +1,6 @@
 Name:       harbour-sportsfish
 Summary:    Football results without tracking (unofficial)
-Version:    0.3.0
+Version:    0.4.0
 Release:    1
 License:    MIT
 URL:        https://github.com/Jabato01/harbour-sportsfish

@@ -73,7 +73,6 @@ Page {
                 id: languageBox
                 width: parent.width
                 label: qsTr("Idioma de la app")
-                description: qsTr("Se aplica la próxima vez que abras la app.")
                 property var values: ["auto", "es", "en"]
                 currentIndex: Math.max(0, values.indexOf(AppLanguage.preference))
                 menu: ContextMenu {
@@ -82,6 +81,15 @@ Page {
                     MenuItem { text: "English" }
                 }
                 onCurrentIndexChanged: AppLanguage.setPreference(values[currentIndex])
+            }
+            Button {
+                id: applyLanguage
+                anchors.horizontalCenter: parent.horizontalCenter
+                // Only when the choice would change the language on screen.
+                visible: AppLanguage.resolve(AppLanguage.preference) !== AppLanguage.active
+                text: AppLanguage.resolve(AppLanguage.preference) === "en" ? "Apply language"
+                                                                            : "Aplicar idioma"
+                onClicked: AppLanguage.apply()
             }
 
             SectionHeader { text: qsTr("Datos guardados") }

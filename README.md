@@ -45,7 +45,10 @@ and it always shows where every piece of data comes from.
   the origin.
 - **First-run assistant** explaining how to get the free keys and what each free plan gives.
 - **English and Spanish interface:** Spanish when the phone is in Spanish, Catalan, Galician or
-  Basque, English otherwise. You can also choose it in *Settings → Language*.
+  Basque, English otherwise. You can also choose it in *Settings → Language* and apply it without
+  restarting the app.
+
+What changed in each version: [CHANGELOG.md](CHANGELOG.md).
 
 ## Installation
 
