@@ -7,6 +7,9 @@
 - **Apply the language without restarting.** When you choose a different language in
   *Settings → Language*, an "Apply language" button appears. It rebuilds the interface in the new
   language straight away and brings you back to Settings.
+- **"Result pending".** A match that kicked off more than three hours ago and still has no result
+  from the provider is shown as "Result pending" instead of with its kick-off time, as if it had
+  not been played yet. This happens sometimes with the API-Football free plan.
 
 ## 0.3.0
 

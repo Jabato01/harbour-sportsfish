@@ -186,6 +186,19 @@ function formatAmount(amount, unit) {
     return u ? s + " " + u : s
 }
 
+/*
+ * A match still "scheduled" well after kick-off: the provider has not sent the
+ * result yet (seen with API-Football's free plan). Three hours leave room for
+ * extra time, penalties and a late start before calling it pending.
+ */
+var RESULT_PENDING_AFTER_MS = 3 * 3600 * 1000
+
+function isResultPending(m, now) {
+    if (!m || m.status !== "scheduled" || !m.date) return false
+    var kickoff = new Date(m.date).getTime()
+    return !isNaN(kickoff) && (now || Date.now()) - kickoff > RESULT_PENDING_AFTER_MS
+}
+
 function age(dateOfBirth) {
     if (!dateOfBirth) return ""
     var b = new Date(dateOfBirth), now = new Date()

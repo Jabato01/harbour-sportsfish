@@ -6,6 +6,9 @@
 
 - **Aplicar el idioma sin reiniciar.** Al elegir otro idioma en *Ajustes → Idioma* aparece el botón
   «Aplicar idioma». Reconstruye la interfaz en el nuevo idioma al momento y te devuelve a Ajustes.
+- **«Resultado pendiente».** Un partido que empezó hace más de tres horas y del que el proveedor
+  todavía no ha enviado el resultado se muestra como «Resultado pendiente», en vez de con su hora
+  de inicio como si no se hubiera jugado. Pasa a veces con el plan gratuito de API-Football.
 
 ## 0.3.0
 

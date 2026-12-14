@@ -19,62 +19,67 @@
         <translation>FT</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CompetitionPage.qml" line="87"/>
+        <location filename="../qml/pages/CompetitionPage.qml" line="22"/>
+        <source>Resultado pendiente</source>
+        <translation>Result pending</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/CompetitionPage.qml" line="88"/>
         <source>Quitar de favoritos</source>
         <translation>Remove from favourites</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CompetitionPage.qml" line="87"/>
+        <location filename="../qml/pages/CompetitionPage.qml" line="88"/>
         <source>Añadir a favoritos</source>
         <translation>Add to favourites</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CompetitionPage.qml" line="91"/>
+        <location filename="../qml/pages/CompetitionPage.qml" line="92"/>
         <source>Ver partidos</source>
         <translation>Show matches</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CompetitionPage.qml" line="91"/>
+        <location filename="../qml/pages/CompetitionPage.qml" line="92"/>
         <source>Ver clasificación</source>
         <translation>Show standings</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CompetitionPage.qml" line="95"/>
+        <location filename="../qml/pages/CompetitionPage.qml" line="96"/>
         <source>Actualizar</source>
         <translation>Refresh</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CompetitionPage.qml" line="104"/>
+        <location filename="../qml/pages/CompetitionPage.qml" line="105"/>
         <source>Clasificación</source>
         <translation>Standings</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CompetitionPage.qml" line="104"/>
+        <location filename="../qml/pages/CompetitionPage.qml" line="105"/>
         <source>Partidos · últimos y próximos días</source>
         <translation>Matches · recent and upcoming days</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CompetitionPage.qml" line="114"/>
+        <location filename="../qml/pages/CompetitionPage.qml" line="115"/>
         <source>PJ</source>
         <translation>P</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CompetitionPage.qml" line="114"/>
+        <location filename="../qml/pages/CompetitionPage.qml" line="115"/>
         <source>DG</source>
         <translation>GD</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CompetitionPage.qml" line="114"/>
+        <location filename="../qml/pages/CompetitionPage.qml" line="115"/>
         <source>Pts</source>
         <translation>Pts</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CompetitionPage.qml" line="249"/>
+        <location filename="../qml/pages/CompetitionPage.qml" line="250"/>
         <source>No se pudieron cargar los datos</source>
         <translation>Could not load the data</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CompetitionPage.qml" line="249"/>
+        <location filename="../qml/pages/CompetitionPage.qml" line="250"/>
         <source>Sin datos</source>
         <translation>No data</translation>
     </message>
@@ -643,27 +648,27 @@
         <translation>M</translation>
     </message>
     <message>
-        <location filename="../qml/js/api.js" line="197"/>
+        <location filename="../qml/js/api.js" line="210"/>
         <source>Porteros</source>
         <translation>Goalkeepers</translation>
     </message>
     <message>
-        <location filename="../qml/js/api.js" line="197"/>
+        <location filename="../qml/js/api.js" line="210"/>
         <source>Defensas</source>
         <translation>Defenders</translation>
     </message>
     <message>
-        <location filename="../qml/js/api.js" line="197"/>
+        <location filename="../qml/js/api.js" line="210"/>
         <source>Centrocampistas</source>
         <translation>Midfielders</translation>
     </message>
     <message>
-        <location filename="../qml/js/api.js" line="198"/>
+        <location filename="../qml/js/api.js" line="211"/>
         <source>Delanteros</source>
         <translation>Forwards</translation>
     </message>
     <message>
-        <location filename="../qml/js/api.js" line="198"/>
+        <location filename="../qml/js/api.js" line="211"/>
         <source>Otros</source>
         <translation>Others</translation>
     </message>

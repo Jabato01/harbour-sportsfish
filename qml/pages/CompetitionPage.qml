@@ -19,6 +19,7 @@ Page {
         if (m.status === "live") return qsTr("En juego")
         if (m.status === "postponed") return qsTr("Aplazado")
         if (m.status === "finished") return qsTr("Final")
+        if (Api.isResultPending(m)) return qsTr("Resultado pendiente")
         return Qt.formatTime(new Date(m.date), "HH:mm")
     }
 
